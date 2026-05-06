@@ -1,0 +1,4 @@
+interface:
+  display_name: "Good UI"
+  short_description: "Evaluate and improve UI quality beyond generic polish."
+  default_prompt: "Use the Good UI skill to critique this interface and suggest concrete fixes for attention, clarity, usability, consistency, accessibility, and intentional character."
