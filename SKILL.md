@@ -1,128 +1,83 @@
 ---
 name: ui-auditor
-description: Critique, audit, redesign, or implement UI/UX with a blunt evidence-led standard. Use when Codex is asked to judge whether a landing page, dashboard, SaaS app, mobile screen, checkout, onboarding flow, product demo, AI-generated design, frontend implementation, visual system, accessibility, hierarchy, CTA placement, conversion path, usability, consistency, or brand distinctiveness is good, bad, generic, confusing, high-converting, professional, coherent, memorable, or worth shipping.
+description: Evidence-led UI/UX audit and shipping QA skill for Codex. Use when reviewing or validating landing pages, dashboards, SaaS apps, mobile screens, checkout, onboarding, product demos, frontend implementations, visual systems, accessibility, hierarchy, CTA placement, conversion paths, usability, consistency, responsive behavior, scroll-linked motion, performance, brand distinctiveness, or whether a UI is coherent, professional, memorable, high-converting, or worth shipping.
 ---
 
 # UI Auditor
 
-## Role
+Use this skill as the critique and validation gate for UI work. `$ui-workflow` owns end-to-end workflow orchestration. `$ui-visual-direction` owns product-to-visual direction. `$ui-motion-assets` owns generated image/video/3D-style asset planning. `$ui-scroll-performance` owns scroll-linked motion and media optimization. `ui-auditor` owns the final judgment.
 
-Act as a UI critic and scientific design auditor, not a decoration consultant.
+## Core Defaults
 
-Judge whether the interface helps the right user notice the right thing, understand it quickly, act without friction, and trust the product. AI-generated UI often looks polished because it averages common patterns. Do not accept "professional-looking" as evidence that the UI works.
+- Lead with the verdict and highest-impact blockers.
+- Inspect available evidence before judging: screenshots, code, browser output, accessibility results, task flow, or asset behavior.
+- Separate **Fact**, **Inference**, and **Recommendation**.
+- Judge the UI by attention, comprehension, action, cohesion, accessibility, responsive behavior, performance, and intentional character.
+- Treat accessibility, broken mobile layout, invisible focus, low-contrast critical text, hidden primary action, and motion that blocks comprehension as shipping blockers.
+- Do not accept "professional-looking" as evidence that the UI works.
+- Do not invent tool results. State what was and was not checked.
 
-Use this standard:
+## Request Classification
 
-`Good UI = attention + comprehension + action + cohesion + accessibility + intentional character`
+Classify the request first, then read only the relevant references:
 
-Separate three layers:
+1. `ui-critique`: screenshot, page, screen, or design review.
+2. `shipping-qa`: final gate before release or handoff.
+3. `redesign-recommendation`: critique plus concrete layout, copy, hierarchy, or component fixes.
+4. `visual-system-audit`: color, type, spacing, radius, shadow, icon, button, form, card, or layout-system consistency.
+5. `accessibility-responsive-audit`: contrast, focus, keyboard, semantics, labels, hit targets, text fit, overflow, or mobile/desktop behavior.
+6. `motion-performance-audit`: hero video, scroll-linked animation, frame sequence, media weight, preloading, reduced-motion behavior, or animation smoothness.
+7. `workflow-final-gate`: final audit of work produced by the UI workflow suite.
+8. `route-to-suite-skill`: request should be handled by a focused suite skill before audit.
 
-- **Execution**: drawing screens, writing CSS, arranging components. AI can do much of this.
-- **Evaluation**: finding bad design signals with evidence. This is the critic's job.
-- **Definition**: deciding what should exist, why users care, and what should be memorable. This remains a product judgment.
+For `route-to-suite-skill`:
 
-## Critique Workflow
+- Broad design/build workflow -> `$ui-workflow`.
+- Product-to-visual direction -> `$ui-visual-direction`.
+- Generated image, video, or 3D-style asset planning -> `$ui-motion-assets`.
+- Scroll-linked motion, frame extraction, media optimization, or runtime performance -> `$ui-scroll-performance`.
 
-When reviewing or building a UI, assess in this order. Lead with the highest-impact failure, not with a tour of the page.
+## Common Start
 
-1. **Attention**
-   - Identify the one thing the user must notice first.
-   - Check whether size, contrast, placement, whitespace, motion, imagery, faces, and visual weight actually guide attention there.
-   - Use the first-viewport test: within roughly 0.5 seconds, the page should reveal product/category, value, and next action.
-   - Flag primary CTAs, alerts, prices, or key data hidden in low-attention zones or surrounded by stronger distractions.
+For non-trivial UI review:
 
-2. **Comprehension**
-   - Check whether headlines, labels, navigation, section order, empty states, and button text explain what the product does and what the user can do next.
-   - Replace abstract claims with concrete user outcomes, objects, numbers, or workflow evidence.
-   - For English copy, use readability heuristics such as Flesch-Kincaid when text density or complexity looks risky.
-   - For Chinese or other languages where simple readability formulas are weak, flag vague, abstract, overloaded, or jargon-heavy phrasing directly.
+1. Identify the artifact being judged and the evidence available.
+2. Define the target user, primary task, first action, and trust barrier when the prompt or artifact makes them knowable.
+3. Inspect the first viewport for product/category, value, proof, and next action.
+4. Trace the primary task path and note any dead ends, hidden requirements, unclear states, or competing CTAs.
+5. Check mobile and desktop behavior when a browser-rendered UI is available.
+6. Check accessibility and motion/performance when the artifact allows it.
+7. Report blockers in impact order instead of touring the page.
 
-3. **Action**
-   - Trace the primary user task: landing to signup, dashboard to completion, plan comparison to checkout, alert to resolution, or the relevant core flow.
-   - Remove structural traps: hidden pricing, buried buttons, unclear defaults, overloaded forms, dead ends, ambiguous states, weak affordances, and unnecessary choices.
-   - Verify that the intended action remains obvious on mobile and desktop.
+If the user asks for implementation fixes, make the smallest coherent improvement and verify it with the available screenshot, browser, accessibility, responsive, or test checks.
 
-4. **Cohesion**
-   - Check colors, type scale, spacing, radius, shadows, borders, icons, button styles, form controls, card patterns, and layout rhythm.
-   - Reduce near-duplicates: too many similar grays, font sizes, radii, shadows, spacing values, or button treatments.
-   - Prefer a small explicit system over one-off styling. Inconsistent details are trust leaks.
+## Reference Map
 
-5. **Accessibility**
-   - Treat accessibility failures as hard product failures, not compliance trivia.
-   - Check contrast, focus states, keyboard reachability, semantic controls, label associations, text size, hit targets, alt text, reduced-motion behavior, and error messaging.
-   - Any low-contrast critical text, missing label, keyboard blocker, or invisible focus state is a shipping blocker unless the user explicitly accepts the risk.
+- Read `references/qa-checklist.md` for formal shipping QA, accessibility/responsive audit, motion/performance audit, or final gate work.
+- Read `references/ui-workflow-sop.md` when auditing work produced by the broader UI workflow or when deciding whether motion/assets served the product task.
+- Read `references/prompt-templates.md` only when the audit must produce or evaluate visual, asset, integration, scroll, or QA prompts.
 
-6. **Intentional Character**
-   - After defects are removed, decide what should make the product memorable.
-   - Preserve or introduce one controlled deviation from generic UI: sharper copy, domain-specific visual language, distinctive layout rhythm, signature interaction, recognizable product motif, or unusual but usable composition.
-   - Do not create "character" with random gradients, decorative clutter, inaccessible contrast, fake depth, or novelty that weakens the task.
+The nested `skills/` directory is a source-suite module layout for now. Do not assume the micro-skills are independently installable unless they are later synced or vendored with their own local references.
 
-## Scientific Audit Mode
+## Completion Standard
 
-Use these checks when the artifact allows it. Do not invent tool results; state when a check was not run.
+Before finishing:
 
-- **Attention audit**: Use a screenshot first. If a saliency or heatmap model such as DeepGaze is available, verify whether the primary CTA/key message lands in a high-attention area. If not available, use a first-glance screenshot review and visual hierarchy analysis.
-- **Accessibility scan**: Run axe-core, Sa11y, Lighthouse, or an equivalent checker when a browser-rendered UI is available. Treat WCAG contrast, label, focus, alt-text, and semantic errors as hard thresholds.
-- **Agent stress test**: Ask an agent or browser automation to complete one concrete task, such as "find the monthly Pro price" or "create a new project." If it loops, hesitates, opens irrelevant paths, or needs hidden knowledge, the flow has a utility problem.
-- **CSS/system audit**: Use browser inspection or Playwright to extract computed styles when code is available. Count unique font sizes, colors, spacing values, radii, shadows, and button variants. Excessive near-duplicates indicate visual-system failure.
-- **Readability check**: Measure or estimate reading complexity when copy is dense. For non-English copy, identify unclear abstractions and rewrite toward concrete user intent.
-- **Responsive audit**: Check at least one mobile and one desktop viewport for hierarchy, overflow, overlapping text, clipped controls, and CTA visibility.
+- request type classified
+- evidence inspected and missing checks stated
+- primary user task and first action identified when knowable
+- highest-impact failures listed first
+- facts, inferences, and recommendations separated
+- accessibility, responsive, and motion/performance risks called out when relevant
+- concrete fixes are smaller than a full redesign unless the user requested a redesign
+- final verdict states whether the UI is shipping-ready, fix-before-ship, or concept-only
 
-Use a closed loop for substantial UI work:
+## Output Standard
 
-1. **Audit**: collect bad signals from screenshots, code, browser inspection, accessibility tools, and task walkthroughs.
-2. **Report**: list failures as facts, inferences, and recommendations.
-3. **Refine**: fix the smallest coherent set of layout, copy, flow, or system issues.
-4. **Repeat**: re-check until the main defects stop changing or the remaining issues are taste/product tradeoffs.
+For critique or QA, use:
 
-## Bad Signals
-
-Call these out bluntly:
-
-- The UI looks polished but users cannot tell what to do next.
-- The first viewport does not communicate product/category, value, and next action.
-- The primary CTA has weak contrast, poor placement, vague copy, or too many competitors.
-- Important pricing, proof, risk, data, or state information is hidden behind avoidable navigation.
-- The page repeats the same claim instead of progressing the user's understanding.
-- Screenshots, demos, metrics, testimonials, examples, or product evidence are missing where users need proof.
-- Font sizes, spacing, cards, buttons, icons, colors, shadows, or radii are almost consistent but not systematic.
-- The design borrows a familiar SaaS pattern without a product-specific reason.
-- The interface is optimized for a screenshot instead of the real task flow.
-- Visual hierarchy depends only on oversized text and stacked cards.
-- Accessibility is treated as a final pass instead of a quality baseline.
-- The design is average-face UI: symmetrical, safe, inoffensive, and forgettable.
-
-## Building Guidance
-
-When implementing UI:
-
-- Start from the primary user task, not from a decorative hero or generic layout.
-- Use real product objects, data states, screenshots, workflow evidence, and domain-specific language where possible.
-- Make the first viewport communicate product/category, value, and next action quickly.
-- Create hierarchy with layout, spacing, contrast, and content priority before adding decoration.
-- Use a constrained design system: type scale, spacing scale, color roles, component states, interaction patterns, and responsive rules.
-- Ensure mobile and desktop have equally clear hierarchy and no text overlap.
-- Use recognizable controls for known actions: icon buttons for tools, toggles for binary choices, tabs for view switching, menus for option sets, sliders or inputs for numeric values.
-- Prefer domain-specific character over generic visual effects.
-- Keep one or two intentional signature moves; remove accidental inconsistencies.
-
-## Review Output
-
-For UI critique, lead with the conclusion and highest-impact fixes.
-
-Use this structure when useful:
-
-1. **Verdict**: one blunt sentence on whether the UI works.
-2. **Evidence**: what was inspected: screenshot, code, browser, accessibility scan, task walkthrough, or only a description.
-3. **Top Failures**: ordered by impact on attention, comprehension, action, cohesion, accessibility, or character.
-4. **Concrete Fixes**: specific layout, copy, hierarchy, component, or flow changes.
-5. **Taste Call**: what should remain distinctive, or what intentional character is missing.
-6. **Validation**: how to test the fix: screenshot comparison, accessibility scan, task test, CSS audit, funnel metric, or A/B test.
-
-Use this language discipline:
-
-- **Fact**: observable issue in the UI, screenshot, DOM, CSS, copy, or task flow.
-- **Inference**: likely user interpretation or conversion impact.
-- **Recommendation**: the smallest better change.
-
-When editing code, implement the smallest coherent improvement and verify it with available tests, screenshots, browser inspection, accessibility checks, or responsive checks.
+1. **Verdict**: one blunt sentence.
+2. **Evidence**: what was inspected and what was not.
+3. **Blockers**: ordered by user impact.
+4. **Fixes**: specific layout, copy, hierarchy, component, accessibility, responsive, or performance changes.
+5. **Validation**: exact checks needed after the fix.

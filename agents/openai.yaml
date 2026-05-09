@@ -1,4 +1,4 @@
 interface:
   display_name: "UI Auditor"
-  short_description: "Critique UI with evidence, not generic polish."
-  default_prompt: "Use the UI Auditor skill as a blunt UI critic. Audit attention, comprehension, action, cohesion, accessibility, and intentional character; separate facts, inferences, and concrete fixes."
+  short_description: "Evidence-led UI audit and shipping QA."
+  default_prompt: "Use $ui-auditor to audit attention, comprehension, action, cohesion, accessibility, motion, and shipping readiness."

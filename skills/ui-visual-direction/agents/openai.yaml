@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Visual Direction"
+  short_description: "Define concrete non-generic UI direction."
+  default_prompt: "Use $ui-visual-direction to turn product intent into concrete UI hierarchy, layout, style, and character."

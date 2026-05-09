@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Scroll Performance"
+  short_description: "Optimize scroll-linked UI motion."
+  default_prompt: "Use $ui-scroll-performance to integrate or optimize scroll-linked motion, frame sequences, and responsive performance."

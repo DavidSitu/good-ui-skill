@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Workflow"
+  short_description: "Orchestrate UI design, build, and QA."
+  default_prompt: "Use $ui-workflow to turn a product brief into a UI design, motion, build, and QA workflow."

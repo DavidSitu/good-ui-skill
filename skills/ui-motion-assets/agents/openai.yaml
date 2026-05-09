@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Motion Assets"
+  short_description: "Plan AI motion assets and prompts."
+  default_prompt: "Use $ui-motion-assets to plan image, video, and 3D-style motion assets for a high-value web UI."
