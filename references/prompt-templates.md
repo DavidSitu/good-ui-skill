@@ -19,7 +19,7 @@ Responsive requirement: mobile and desktop must preserve the same primary action
 ## Base Image Prompt
 
 ```text
-Create a high-fidelity base image of [subject] for a web UI motion asset.
+Create a high-fidelity base image of [subject] for a UI motion asset.
 Composition: [centered/off-center/full-bleed/product close-up].
 Camera: [angle, lens feel, distance].
 Lighting/material: [specific lighting and surface qualities].
@@ -34,7 +34,7 @@ Purpose: this image will be used as the stable reference for [motion/hero/scroll
 Generate a [duration] [aspect ratio] motion asset of [subject].
 Motion: [rotation/exploded view/assembly/reveal/pass-through/orbit].
 Camera behavior: [locked camera/slow push/orbit/pan].
-Background: [solid white/simple studio/page-matched color] for clean DOM integration.
+Background: [solid white/simple studio/surface-matched color] for clean UI integration.
 Bounds: keep every component inside the frame for the full sequence.
 Constraints: no text, no captions, no watermark, no extra objects.
 Acceptance criteria: [what must stay consistent], [what must be readable], [what must not happen].
@@ -45,7 +45,7 @@ Acceptance criteria: [what must stay consistent], [what must be readable], [what
 ```text
 Generate a high-quality exploded-view animation of [subject] that reveals internal components.
 The subject starts assembled, separates smoothly in multiple directions, and remains fully inside the frame.
-Use a clean [background] background for web compositing.
+Use a clean [background] background for UI compositing.
 No text, labels, watermark, extra objects, or cut-off components.
 The motion should clarify how the product is built, not feel like random debris.
 ```
@@ -53,9 +53,9 @@ The motion should clarify how the product is built, not feel like random debris.
 ## Hero Integration Prompt
 
 ```text
-Set [asset] as the hero motion/background asset for [page/section].
+Set [asset] as the opening motion/background asset for [screen/page/section/state].
 Center the subject around the first-viewport focal point.
-Blend the asset edges into the page background with a soft CSS mask or gradient only where seams are visible.
+Blend the asset edges into the UI background with a soft mask or gradient only where seams are visible.
 Keep the primary headline, proof, and CTA higher in visual priority than the animation.
 Add a poster/static fallback and respect prefers-reduced-motion.
 ```
@@ -63,11 +63,11 @@ Add a poster/static fallback and respect prefers-reduced-motion.
 ## Scroll Sequence Prompt
 
 ```text
-Create a scroll-linked sequence beneath [section].
-Map scroll progress to frames from [frame directory] using deterministic frame indexing.
+Create a scroll-linked, gesture-linked, or timeline-linked sequence for [screen/page/section/state].
+Map user progress to frames from [frame directory] using deterministic frame indexing.
 Preload the poster and the first interaction range before loading the full sequence.
 Keep the sequence reversible, smooth, and non-blocking.
-On mobile, preserve the core explanation even if motion is reduced or replaced by key frames.
+On smaller or lower-powered surfaces, preserve the core explanation even if motion is reduced or replaced by key frames.
 Respect prefers-reduced-motion with a static poster or short non-scroll animation.
 ```
 

@@ -1,11 +1,11 @@
 ---
 name: ui-workflow
-description: Orchestrate tool-agnostic UI web design and implementation workflows. Use when Codex needs to turn a product brief into a complete UI direction, high-value landing page or app plan, 3D-style or animated web experience workflow, motion asset plan, scroll interaction strategy, implementation sequence, responsive QA, or handoff across ui-visual-direction, ui-motion-assets, ui-scroll-performance, and ui-auditor.
+description: Orchestrate tool-agnostic UI design and implementation workflows across web, mobile, desktop, dashboard, kiosk, embedded, game/tool, and product-demo surfaces. Use when Codex needs to turn a product brief into complete UI direction, high-value landing page or app plan, 3D-style or animated interface workflow, motion asset plan, interaction strategy, implementation sequence, responsive/adaptive QA, or handoff across ui-visual-direction, ui-motion-assets, ui-scroll-performance, and ui-auditor.
 ---
 
 # UI Workflow
 
-Use this skill as the coordinator for a full UI design/build loop. It is not a style guide by itself; it routes work through focused skills and keeps the workflow grounded in evidence.
+Use this skill as the coordinator for a full UI design/build loop. It is not a style guide by itself; it routes work through focused skills and keeps the workflow grounded in evidence across the target UI surface.
 
 ## Reference Map
 
@@ -16,11 +16,11 @@ Use this skill as the coordinator for a full UI design/build loop. It is not a s
 ## Default Workflow
 
 1. **Brief**
-   - Identify product/category, target user, primary task, trust barrier, first action, and required proof.
+   - Identify product/category, target UI surface, target user, primary task, trust barrier, first action, and required proof.
    - If the user gives only a subject, infer a conservative target audience and state the assumption.
 
 2. **Visual Direction**
-   - Use `$ui-visual-direction` to define first viewport, hierarchy, layout, typography, spacing, visual character, and anti-generic constraints.
+   - Use `$ui-visual-direction` to define first visible state, hierarchy, layout, typography, spacing, visual character, and anti-generic constraints.
    - Do not start from a decorative hero. Start from the user's task and the evidence needed to create trust.
 
 3. **Motion Asset Plan**
@@ -33,8 +33,8 @@ Use this skill as the coordinator for a full UI design/build loop. It is not a s
    - Use real product objects, workflow states, screenshots, metrics, or domain-specific copy where possible.
 
 5. **Scroll and Performance**
-   - Use `$ui-scroll-performance` for scroll-linked animation, video-to-frame conversion, media preloading, reduced-motion fallback, and runtime smoothness.
-   - Do not treat video playback as the default for scroll scrubbing. Use an image sequence when deterministic frame control is needed.
+   - Use `$ui-scroll-performance` for scroll-linked, gesture-linked, timeline-linked, or state-driven animation, video-to-frame conversion, media preloading, reduced-motion fallback, and runtime smoothness.
+   - Do not treat video playback as the default for controlled motion. Use an image sequence or platform-native animation pipeline when deterministic frame control is needed.
 
 6. **Audit Gate**
    - Use `$ui-auditor` as the final gate before calling the work complete.

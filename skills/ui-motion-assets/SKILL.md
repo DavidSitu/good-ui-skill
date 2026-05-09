@@ -1,6 +1,6 @@
 ---
 name: ui-motion-assets
-description: Plan AI-generated or 3D-style web UI motion assets in a tool-agnostic way. Use when Codex needs image, video, product render, exploded-view, rotating object, hero background, scroll-sequence source, generated asset prompt, shot spec, white or transparent-background compositing rule, motion acceptance criteria, or provider-neutral asset workflow for a high-value landing page or animated interface.
+description: Plan AI-generated or 3D-style UI motion assets in a tool-agnostic way across web, mobile, desktop, dashboard, kiosk, embedded, game/tool, and product-demo surfaces. Use when Codex needs image, video, product render, exploded-view, rotating object, opening background, scroll/gesture/timeline sequence source, generated asset prompt, shot spec, white or transparent-background compositing rule, motion acceptance criteria, or provider-neutral asset workflow for a high-value UI.
 ---
 
 # UI Motion Assets
@@ -55,5 +55,5 @@ Return:
 
 - Do not put text inside generated motion unless the user explicitly requires it.
 - Do not let generated visuals imply product capabilities that are not true.
-- Do not use white-background compositing if the page background, lighting, or edge treatment makes the asset look pasted in.
+- Do not use white-background compositing if the UI background, lighting, or edge treatment makes the asset look pasted in.
 - Do not claim temporal consistency, resolution, or file-size benefits without checking the produced asset.

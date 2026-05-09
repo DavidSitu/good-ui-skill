@@ -1,11 +1,11 @@
 ---
 name: ui-scroll-performance
-description: Integrate and optimize scroll-linked UI motion and media performance. Use when Codex needs scroll-controlled animation, frame sequences, video-to-image extraction, WebP compression, media preloading, poster frames, reduced-motion fallback, hero video masking, responsive motion behavior, animation smoothness, asset weight reduction, or performance QA for animated web interfaces.
+description: Integrate and optimize motion-linked UI media performance across web, mobile, desktop, dashboard, kiosk, embedded, game/tool, and product-demo surfaces. Use when Codex needs scroll-controlled, gesture-controlled, timeline-linked, or state-driven animation, frame sequences, video-to-image extraction, WebP compression, media preloading, poster frames, reduced-motion fallback, hero/opening video masking, responsive/adaptive motion behavior, animation smoothness, asset weight reduction, or performance QA for animated interfaces.
 ---
 
 # UI Scroll Performance
 
-Use this skill when motion is part of the web UI runtime. The goal is smooth, comprehensible interaction, not maximum animation complexity.
+Use this skill when motion is part of the UI runtime. The goal is smooth, comprehensible interaction, not maximum animation complexity.
 
 ## Reference Map
 
@@ -19,11 +19,11 @@ Use this skill when motion is part of the web UI runtime. The goal is smooth, co
 
 1. **Decide the Runtime Form**
    - Use normal video for passive loops.
-   - Use a frame sequence for scroll scrubbing, deterministic frame control, or laggy video playback.
+   - Use a frame sequence for scroll or gesture scrubbing, deterministic frame control, or laggy video playback.
    - Use real 3D only when the interaction needs dynamic camera, lighting, or object state.
 
 2. **Map Interaction**
-   - Map scroll progress to timeline progress or frame index.
+   - Map scroll, gesture, timeline, or state progress to timeline progress or frame index.
    - Keep behavior reversible and predictable.
    - Avoid requiring scroll motion to understand critical content.
 
@@ -33,7 +33,7 @@ Use this skill when motion is part of the web UI runtime. The goal is smooth, co
    - Use a poster frame and progressive/preload strategy instead of blocking page load on the full sequence.
 
 4. **Responsive Behavior**
-   - Tune desktop and mobile separately.
+   - Tune each target surface separately.
    - On mobile, use fewer frames, shorter pinned sections, key-frame storytelling, or a static fallback when needed.
    - Respect `prefers-reduced-motion`.
 

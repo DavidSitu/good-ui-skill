@@ -1,6 +1,6 @@
 ---
 name: ui-visual-direction
-description: Convert product intent into concrete UI visual direction. Use when Codex needs to define audience, first viewport, hierarchy, layout system, typography, spacing, color roles, imagery rules, visual character, anti-generic constraints, luxury or high-value web aesthetics, or design direction before implementing a landing page, SaaS screen, dashboard, mobile view, or animated web experience.
+description: Convert product intent into concrete UI visual direction across web, mobile, desktop, dashboard, kiosk, embedded, game/tool, and product-demo surfaces. Use when Codex needs to define audience, first visible state, hierarchy, layout system, typography, spacing, color roles, imagery rules, visual character, anti-generic constraints, luxury or high-value UI aesthetics, or design direction before implementing a landing page, SaaS screen, dashboard, mobile view, desktop view, or animated interface.
 ---
 
 # UI Visual Direction
@@ -18,13 +18,13 @@ Use this skill to turn vague design intent into implementable UI direction. The 
    - State the target user, their goal, their trust barrier, and the primary action.
    - If the user only gives a subject, infer a likely user and clearly mark it as an assumption.
 
-2. **First Viewport**
-   - Define what must be understood within the first glance: product/category, concrete value, proof, and next action.
+2. **First Visible State**
+   - Define what must be understood within the first glance: product/category, concrete value, proof/current state, and next action.
    - Specify the focal point and what should be visually secondary.
 
 3. **Layout System**
-   - Choose a practical layout pattern: product-led hero, dashboard/workbench, editorial product proof, comparison flow, configurator, or another domain-fit pattern.
-   - Define density, section order, grid behavior, and mobile hierarchy.
+   - Choose a practical layout pattern: product-led hero, dashboard/workbench, mobile task flow, desktop command surface, kiosk flow, editorial product proof, comparison flow, configurator, or another domain-fit pattern.
+   - Define density, section order or screen order, grid behavior, adaptive behavior, and mobile/desktop/surface-specific hierarchy.
 
 4. **Visual System**
    - Specify type scale, spacing rhythm, color roles, surface treatment, radius, border/shadow behavior, and icon/control style.
@@ -43,7 +43,7 @@ Use this skill to turn vague design intent into implementable UI direction. The 
 Return:
 
 - target user and primary task
-- first-viewport hierarchy
+- first-visible-state hierarchy
 - layout and responsive direction
 - visual system rules
 - required product evidence
@@ -53,6 +53,6 @@ Return:
 ## Failure Conditions
 
 - The direction is only adjectives.
-- The first viewport does not tell the user what the product is or what to do.
+- The first visible state does not tell the user what the product is or what to do.
 - The design depends on oversized text and stacked cards for hierarchy.
 - The proposed character weakens readability, accessibility, or task flow.
